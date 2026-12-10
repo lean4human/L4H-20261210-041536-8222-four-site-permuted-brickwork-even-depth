@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At dimension two each site basis has two elements and each of the four replica factors still uses the full circuit basis.",
+      "clause": "literal-second-moment",
+      "conclusion": "The displayed expression supplies the matrix to which the final positive-semidefinite predicate applies. Its four replica factors are visible in the Lean matrix index.",
+      "definitions": "On complex entries, U.map star conjugates entrywise. The nested Kronecker products put those two conjugated factors before the two ordinary factors, in the order of Eq. (3).",
+      "dependencies": "The target uses Mathlib complex conjugation and Matrix.kronecker for the integrand. The circuit expectation is assembled by haarAverage, layerMoment, wordMoment and vecPhi.",
+      "hypotheses": "The sampled unitary acts on the four-site Hilbert space. An element of Fin 4 → Fin q indexes a basis vector of that space.",
+      "nonvacuity": "For dimension at least two the circuit and replica index types are inhabited, and the Haar probability law gives an expectation of a finite matrix.",
+      "quantifiers": "The literal moment formula applies for each circuit unitary in the expectation and hence for every eligible local dimension and depth.",
+      "scope_and_credit": "The four-factor convention comes from Belkin, Allen, and Clark in Eq. (3), p. 2. The frozen notation names that matrix for the four-site ensemble.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All three Fin 3 values yield distinct matchings, including the final branch for the third value. This enumeration fixes the site count at four.",
+      "clause": "four-site-matchings",
+      "conclusion": "The enumerated matching choices exhaust the complete layers on four sites and give the same edge placements as the frozen manuscript.",
+      "definitions": "The three branches pair site zero with each of the other three sites in turn. The complementary pair completes each perfect matching.",
+      "dependencies": "The enumeration depends on finite indices only. restrictReplica uses each selected edge's endpoint order consistently for both row and column indices.",
+      "hypotheses": "Every one of the four sites belongs to exactly one edge in its layer, as required by the complete-layer construction in §5.2.",
+      "nonvacuity": "The first and second matchings have connected union, so even the minimum depth admits a word drawn from these matchings.",
+      "quantifiers": "Every layer of every word uses one of the three elements of Fin 3. For each matching, Fin 2 indexes its two edges.",
+      "scope_and_credit": "Section 5.2 supplies the random complete layer. The explicit three-way listing is its four-site specialization, also recorded in TrureTuring issue #13744.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At depth two there is one adjacent-pair condition. It removes the three equal pairs from the nine ordered lists and leaves six admissible lists.",
+      "clause": "connected-matching-law",
+      "conclusion": "The matrix average is over exactly the connected-adjacent four-site words. Its scalar factor is the reciprocal of the size of that finite set.",
+      "definitions": "An equal pair of matchings yields two disjoint edges. A distinct pair yields a cycle through all four vertices. admissibleWords filters by this equivalence, and vecPhi gives each surviving word equal weight.",
+      "dependencies": "The source supplies the connected-block rule. Lean uses NoRepeat in a finite filter, then forms a sum and scales by the inverse cardinality in vecPhi.",
+      "hypotheses": "The base layer choice is uniform over perfect matchings. On four sites each previous matching has two permissible successors, so choosing uniformly at each step gives the same word law as conditioning the uniform list on all pair constraints.",
+      "nonvacuity": "At positive depth the word count is three times two raised to the power (d − 1). The normalizing scalar has a nonzero denominator throughout the target domain.",
+      "quantifiers": "For every index i having a successor below d, NoRepeat checks unequal matching values. The condition covers every consecutive pair in the list.",
+      "scope_and_credit": "The adjacent-layer constraint is from Belkin, Allen, and Clark in §5.2. Its no-repeat reformulation uses the three perfect matchings specific to four sites.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the minimum local dimension the two-site group is U(4). There are still two independent gate draws for each of the three allowed layer patterns.",
+      "clause": "independent-haar-gates",
+      "conclusion": "layerMoment is the conditional vectorized second moment for one complete layer, in the explicit replica basis used for the whole circuit.",
+      "definitions": "The pair basis Fin q × Fin q indexes a complex space of dimension q squared. haarAverage integrates the literal moment against Haar measure normalized on the whole compact unitary group.",
+      "dependencies": "The target defines compact, measurable and Borel structures locally and integrates the literal matrix entries using Mathlib Haar measure. The fixed upstream proof imports HaarTwoCopyTwirl for the local Haar definition.",
+      "hypotheses": "The two gates in a layer act on disjoint sites. On basis entries, tensoring their actions and averaging independently gives the product of the two restricted Haar moments.",
+      "nonvacuity": "The finite-dimensional unitary group contains the identity and is compact. Its Haar probability law is defined for every dimension allowed by the target.",
+      "quantifiers": "For each matching in a fixed word, there are two gates. Conditional on the word, independence applies across those edges and across different layers.",
+      "scope_and_credit": "The Haar two-site gates in parallel are specified in §5.2. The frozen model spells out the normalized independent gate sampling within the four-site specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At depth two the matrix for layer one multiplies the matrix for layer zero on the left. vecPhi then averages the six products over the admissible lists.",
+      "clause": "circuit-order-and-expectation",
+      "conclusion": "wordMoment followed by vecPhi gives the expectation in Eq. (3) for the ensemble sampled in §5.2 and specialized by the manuscript.",
+      "definitions": "Reversing finRange d before taking the matrix product implements the manuscript's circuit order. The outer vecPhi average integrates the matching-list choice after the gate averages.",
+      "dependencies": "This clause uses layerMoment, the finite ordered List.prod and the finite word sum. It retains the circuit order through conditional averaging.",
+      "hypotheses": "With the matching word fixed, gates in separate layers are independent. The four-factor Kronecker expression respects matrix multiplication, permitting a product of conditional layer expectations.",
+      "nonvacuity": "The layer product has positive length for every allowed depth and the matching average is over a nonempty finite set.",
+      "quantifiers": "For each admissible word of length d the conditional matrix product has one factor per layer, with the index-zero factor acting first.",
+      "scope_and_credit": "The circuit ensemble and moment are from §5.2 and Eq. (3). The manuscript and Lean spell out the chronological product and the two sources of randomness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest dimension and even depth are both two and satisfy every binder. The odd-depth case of Appendix A.8, Eq. (72), lies outside this scope.",
+      "clause": "even-depth-positivity",
+      "conclusion": "The target is the positive universal assertion. The cited upstream theorem gives a negation for each allowed pair, which yields a disproof after specialization to dimension two and depth two.",
+      "definitions": "The matrix is vecPhi on the four-site basis, and Matrix.PosSemidef expresses the matrix predicate in the source's even-depth question.",
+      "dependencies": "The proposition uses Mathlib Matrix.PosSemidef on the frozen vecPhi definition. The proposed solution additionally invokes the TrureTuring result at the cited full SHA, with definitional equality checked by proof CI.",
+      "hypotheses": "The site count is fixed at four and the binders require q at least two, d at least two, and Even d. All the gate and matching hypotheses are built into vecPhi.",
+      "nonvacuity": "The pair of dimension two and depth two satisfies every hypothesis. Its six admissible matching words define an actual nonempty averaging ensemble.",
+      "quantifiers": "The target quantifies over all natural dimensions q and depths d satisfying the stated bounds and evenness. These are exactly the manuscript's integers in the indicated ranges.",
+      "scope_and_credit": "The authors' §5.2 question is general in site count. This registration states the four-site specialization. The prior four-site disproof is credited to the TrureTuring contributors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "45c8ab6af3359cf727883891027b3e3b2504985fe2eed2a5684f3cfcfd72d301",
+  "repository": "lean4human/L4H-20261210-041536-8222-four-site-permuted-brickwork-even-depth",
+  "reviewer_operation": "site-review-JS3GnSc7YRLwiTONWli3H559eqXYyyeUEoMmSUUb6ag",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audited clauses cover the complete four-site proposition in the frozen manuscript. The source's Eq. (3) fixes the entrywise conjugation and the four matrix factors. Section 5.2 supplies the complete layers, the connected-adjacent rule, and the question about positive semidefiniteness at even depth. The manuscript details the uniform matching law, normalized independent Haar gates, layer order, both expectations, and the dimension and depth bounds. Positive semidefiniteness is the registered assertion. The authors give odd-depth positivity in Appendix A.8, Eq. (72), and the fixed TrureTuring result supplies the four-site even-depth disproof with its own credit.",
+  "source_digest": "903219096bdc44557ca6eb86bdbce48ad6abb59c338418f19f1c481621859dac",
+  "target_id": "proposition"
+}

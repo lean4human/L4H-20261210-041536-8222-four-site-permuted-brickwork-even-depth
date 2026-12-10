@@ -24,6 +24,30 @@
           "value": "二阶矩向量化矩阵的半正定性是论文定理 1 刻画最优实验的假设之一。四站点上可以选取并图连通的不同完美匹配。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension two and depth two are included. There are six ordered admissible matching words at depth two. Depth zero, odd depths, and one-dimensional sites lie outside the binders.",
+        "correspondence": {
+          "conclusion": "The target asks whether the circuit moment is positive semidefinite for every dimension and depth satisfying the stated conditions.",
+          "correspondence": "The frozen Lean definitions implement the three matchings, filter by NoRepeat, multiply conditional layer moments in time order, and average by the word count. The predicate in wishpool_target_prop is Matrix.PosSemidef.",
+          "definitions": "Equation (3) in §2.1, p. 2 fixes the two conjugated and two unconjugated Kronecker factors. The frozen manuscript specifies uniform admissible matching lists and independent normalized Haar gates conditional on the list.",
+          "hypotheses": "The site count is four. Each layer is a perfect matching and each consecutive union is connected. The local dimension is an integer at least two and the depth is an even integer at least two.",
+          "reviewer": "site-review-JS3GnSc7YRLwiTONWli3H559eqXYyyeUEoMmSUUb6ag",
+          "scope": "The publication is the four-site specialization of the question in §5.2. The paper establishes the odd-depth case in Appendix A.8, Eq. (72). The fixed TrureTuring declaration supplies the even-depth four-site refutation.",
+          "source_statement": "In §5.2, p. 12, the final sentence of the permuted-brickwork definition asks whether the vectorization is PSD at even depths. The frozen manuscript explicitly selects four sites."
+        },
+        "dependencies": "The frozen target imports Mathlib for matrices, Haar integration and positive semidefiniteness. The separate proof citation imports the fixed TrureTuring result, whose HaarTwoCopyTwirl dependency is resolved by the proof CI.",
+        "domains": "The definitions use Fin 4 for sites, Fin q for a site basis, Fin q × Fin q for a two-site basis, Fin d for layer indices, and matrices over the complex numbers.",
+        "evidence": {
+          "audit_sha256": "c128a99f7d6067c366eee9b089df5743178c5ff6366ebc822a843b4b202840b6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "45c8ab6af3359cf727883891027b3e3b2504985fe2eed2a5684f3cfcfd72d301"
+        },
+        "nonvacuity": "Alternating two distinct matchings gives an admissible word at every positive depth. For positive depth, there are three first choices followed by two choices at each step, so the normalizing cardinality is positive.",
+        "preparer": "site-publication-b01c8f9c9147f422f415958dec92167c16941f5c",
+        "reviewer": "site-review-JS3GnSc7YRLwiTONWli3H559eqXYyyeUEoMmSUUb6ag",
+        "source_sha256": "903219096bdc44557ca6eb86bdbce48ad6abb59c338418f19f1c481621859dac",
+        "target_digest": "35d9ac730e6ea9d2c67496058d8da32b20512468fda811e669b4361136cf3f95"
+      },
       "source": {
         "authors": [
           "Daniel Belkin",
@@ -36,7 +60,7 @@
         "revision": "b01c8f9c9147f422f415958dec92167c16941f5c",
         "sha256": "903219096bdc44557ca6eb86bdbce48ad6abb59c338418f19f1c481621859dac"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "35d9ac730e6ea9d2c67496058d8da32b20512468fda811e669b4361136cf3f95"
     }
   }

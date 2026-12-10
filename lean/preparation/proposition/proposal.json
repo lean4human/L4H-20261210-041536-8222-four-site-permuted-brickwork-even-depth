@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $\\overline U$ for entrywise complex conjugation. Its vectorized second moment is\n\n$$M_{q,d}=\\mathbb E\\bigl[\\overline U\\otimes\\overline U\\otimes U\\otimes U\\bigr].$$",
+      "id": "literal-second-moment",
+      "lean_fragment": "  Matrix.kronecker (Matrix.kronecker (U.map star) (U.map star))\n    (Matrix.kronecker U U)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Label the sites $0,1,2,3$. In each layer the two pairs are one of the three perfect matchings $\\{01,23\\}$, $\\{02,13\\}$, or $\\{03,12\\}$, with $ij$ denoting the unordered pair $\\{i,j\\}$.",
+      "id": "four-site-matchings",
+      "lean_fragment": "def PermutedBrickworkEven.matching (m : Fin 3) : Fin 2 → Fin 4 × Fin 4 :=\n  if m = 0 then ![(0, 1), (2, 3)]\n  else if m = 1 then ![(0, 2), (1, 3)]\n  else ![(0, 3), (1, 2)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Sample the length-$d$ matching list uniformly subject to the union of every two consecutive matchings being connected. On four sites this is equivalent to requiring that consecutive matchings be distinct.",
+      "id": "connected-matching-law",
+      "lean_fragment": "def PermutedBrickworkEven.NoRepeat (d : ℕ) (w : Fin d → Fin 3) : Prop :=\n  ∀ i : ℕ, ∀ hi : i + 1 < d, w ⟨i, by omega⟩ ≠ w ⟨i + 1, hi⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conditionally on the matching list, sample all two-site gates independently from normalized Haar measure on $\\mathrm U(q^2)$. Each gate acts on its assigned pair and as the identity on the other sites. The two gates in a layer act in parallel.",
+      "id": "independent-haar-gates",
+      "lean_fragment": "  fun r c => ∏ e : Fin 2,\n    PermutedBrickworkEven.haarAverage (Fin q × Fin q)\n      (PermutedBrickworkEven.restrictReplica (PermutedBrickworkEven.matching m e) r)\n      (PermutedBrickworkEven.restrictReplica (PermutedBrickworkEven.matching m e) c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $L_i$ is the unitary of layer $i$, then $U=L_{d-1}\\cdots L_0$. The expectation averages over both the matching list and the gates.",
+      "id": "circuit-order-and-expectation",
+      "lean_fragment": "  (((List.finRange d).reverse).map (fun i => PermutedBrickworkEven.layerMoment q (w i))).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $M_{q,d}$ positive semidefinite for every integer $q\\ge 2$ and every even integer $d\\ge 2$?",
+      "id": "even-depth-positivity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ q : ℕ, 2 ≤ q → ∀ d : ℕ, 2 ≤ d → Even d → (PermutedBrickworkEven.vecPhi q d).PosSemidef",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b01c8f9c9147f422f415958dec92167c16941f5c",
+  "reading": {
+    "en": {
+      "contribution": "The target records the positive proposition on four sites, using a literal Haar moment and a uniform average over connected matching words. A proof submission may cite the fixed TrureTuring result at 60e05b8f00446405fcf3d4251896a4c004852ef7 and specialize it to dimension two and depth two to prove the negation.",
+      "credit": "Daniel Belkin, James Allen, and Bryan K. Clark ask the even-depth question in §5.2 of arXiv:2510.23726v2, dated 24 July 2026. TrureTuring issue #13744 records the four-site formulation. TrureTuring contributors supply the independently cited Lean refutation for every eligible dimension and depth on four sites.",
+      "motivation": "Theorem 1 of Belkin, Allen, and Clark uses positive semidefiniteness of the vectorized second moment together with local invariance to characterize an optimal distinguishing experiment. Four sites already admit distinct perfect matchings whose union connects all sites, so the even-depth question has a nonvacuous four-site instance.",
+      "statement": "Let $U$ be the unitary implemented by the depth-$d$ permuted brickwork random circuit on four sites of local dimension $q$. Write $\\overline U$ for entrywise complex conjugation. Its vectorized second moment is\n\n$$M_{q,d}=\\mathbb E\\bigl[\\overline U\\otimes\\overline U\\otimes U\\otimes U\\bigr].$$\n\nIs $M_{q,d}$ positive semidefinite for every integer $q\\ge 2$ and every even integer $d\\ge 2$?",
+      "title": "Is the even-depth permuted brickwork moment positive semidefinite on four sites?"
+    },
+    "zh": {
+      "contribution": "题仓将四站点的正向命题固定为原始 Haar 二阶矩在相邻层连通的匹配序列上的均匀平均是否半正定。解答可引用固定提交 60e05b8f00446405fcf3d4251896a4c004852ef7 的上游声明，取局部维数和深度同为二，推出目标的否定。",
+      "credit": "Daniel Belkin、James Allen 与 Bryan K. Clark 在 arXiv:2510.23726v2（2026 年 7 月 24 日）第 5.2 节提出偶数深度的问题。TrureTuring 第 13744 号议题登记四站点表述。TrureTuring 贡献者的固定 Lean 声明给出四站点上每组允许维数和深度的否证。",
+      "motivation": "Belkin、Allen 与 Clark 的定理 1 用二阶矩向量化矩阵的半正定性和局部不变性刻画最优区分实验。四站点上已经存在并图连通的不同完美匹配，因此偶数深度的问题在此范围内有实际可检验的命题。",
+      "statement": "设 $U$ 是四站点、局部维数为 $q$、深度为 $d$ 的置换砖墙随机电路实现的酉算子。记 $\\overline U$ 为逐项复共轭。二阶矩的向量化矩阵为\n\n$$M_{q,d}=\\mathbb E\\bigl[\\overline U\\otimes\\overline U\\otimes U\\otimes U\\bigr].$$\n\n对每个整数 $q\\ge 2$ 和每个偶整数 $d\\ge 2$，$M_{q,d}$ 是否均为半正定矩阵？",
+      "title": "四站点置换砖墙电路在偶数深度的二阶矩是否半正定？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-041536-8222-four-site-permuted-brickwork-even-depth",
+  "review_scope": {
+    "boundary_cases": "Dimension two and depth two are included. There are six ordered admissible matching words at depth two. Depth zero, odd depths, and one-dimensional sites lie outside the binders.",
+    "correspondence": {
+      "conclusion": "The target asks whether the circuit moment is positive semidefinite for every dimension and depth satisfying the stated conditions.",
+      "correspondence": "The frozen Lean definitions implement the three matchings, filter by NoRepeat, multiply conditional layer moments in time order, and average by the word count. The predicate in wishpool_target_prop is Matrix.PosSemidef.",
+      "definitions": "Equation (3) in §2.1, p. 2 fixes the two conjugated and two unconjugated Kronecker factors. The frozen manuscript specifies uniform admissible matching lists and independent normalized Haar gates conditional on the list.",
+      "hypotheses": "The site count is four. Each layer is a perfect matching and each consecutive union is connected. The local dimension is an integer at least two and the depth is an even integer at least two.",
+      "reviewer": "site-review-JS3GnSc7YRLwiTONWli3H559eqXYyyeUEoMmSUUb6ag",
+      "scope": "The publication is the four-site specialization of the question in §5.2. The paper establishes the odd-depth case in Appendix A.8, Eq. (72). The fixed TrureTuring declaration supplies the even-depth four-site refutation.",
+      "source_statement": "In §5.2, p. 12, the final sentence of the permuted-brickwork definition asks whether the vectorization is PSD at even depths. The frozen manuscript explicitly selects four sites."
+    },
+    "dependencies": "The frozen target imports Mathlib for matrices, Haar integration and positive semidefiniteness. The separate proof citation imports the fixed TrureTuring result, whose HaarTwoCopyTwirl dependency is resolved by the proof CI.",
+    "domains": "The definitions use Fin 4 for sites, Fin q for a site basis, Fin q × Fin q for a two-site basis, Fin d for layer indices, and matrices over the complex numbers.",
+    "nonvacuity": "Alternating two distinct matchings gives an admissible word at every positive depth. For positive depth, there are three first choices followed by two choices at each step, so the normalizing cardinality is positive.",
+    "preparer": "site-publication-b01c8f9c9147f422f415958dec92167c16941f5c",
+    "reviewer": "site-review-JS3GnSc7YRLwiTONWli3H559eqXYyyeUEoMmSUUb6ag",
+    "source_sha256": "903219096bdc44557ca6eb86bdbce48ad6abb59c338418f19f1c481621859dac",
+    "target_digest": "35d9ac730e6ea9d2c67496058d8da32b20512468fda811e669b4361136cf3f95"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Belkin",
+      "James Allen",
+      "Bryan K. Clark"
+    ],
+    "locator": "§5.2, PDF and printed p. 12, paragraph defining permuted brickwork, final sentence “It is unclear if the vectorization is PSD at even depths.” The second-moment vectorization is Eq. (3) in §2.1, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Belkin, Allen, and Clark ask the even-depth question in §5.2. TrureTuring issue #13744 records the four-site formulation. The cited fixed Lean declaration proves that the four-site matrix fails to be positive semidefinite at every even depth d ≥ 2 and every local dimension q ≥ 2.",
+    "revision": "b01c8f9c9147f422f415958dec92167c16941f5c",
+    "sha256": "903219096bdc44557ca6eb86bdbce48ad6abb59c338418f19f1c481621859dac"
+  },
+  "source_digest": "903219096bdc44557ca6eb86bdbce48ad6abb59c338418f19f1c481621859dac",
+  "sources": {
+    "README.md": {
+      "sha256": "903219096bdc44557ca6eb86bdbce48ad6abb59c338418f19f1c481621859dac"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Spectrum\nimport Mathlib.Analysis.Matrix.PosDef\nimport Mathlib.MeasureTheory.Measure.Haar.Unique\nimport Mathlib.Topology.Algebra.Star.Unitary\nimport Mathlib.LinearAlgebra.Matrix.Vec\nimport Mathlib.LinearAlgebra.Matrix.Permutation\nimport Mathlib.MeasureTheory.SpecificCodomains.Pi\n\nopen Matrix MeasureTheory TopologicalSpace\nopen scoped BigOperators Kronecker ComplexOrder Matrix.Norms.Elementwise\n\n/- The matrix definitions follow TrureTuring's HaarTwoCopyTwirl and\nPermutedBrickworkEvenRefutation modules. -/\n\nlocal instance PermutedBrickworkEven.unitaryCompactSpace {n : Type*}\n    [Fintype n] [DecidableEq n] : CompactSpace (Matrix.unitaryGroup n ℂ) := by\n  apply isCompact_iff_compactSpace.mp\n  apply Metric.isCompact_of_isClosed_isBounded\n  · exact isClosed_unitary (R := Matrix n n ℂ)\n  · apply (Metric.isBounded_closedBall (x := (0 : Matrix n n ℂ)) (r := 1)).subset\n    intro U hU\n    simp only [Metric.mem_closedBall, dist_zero_right]\n    rw [Matrix.norm_le_iff (by norm_num : (0 : ℝ) ≤ 1)]\n    exact entry_norm_bound_of_unitary hU\n\nlocal instance PermutedBrickworkEven.unitaryMeasurableSpace {n : Type*}\n    [Fintype n] [DecidableEq n] : MeasurableSpace (Matrix.unitaryGroup n ℂ) :=\n  borel _\n\nlocal instance PermutedBrickworkEven.unitaryBorelSpace {n : Type*}\n    [Fintype n] [DecidableEq n] : BorelSpace (Matrix.unitaryGroup n ℂ) := ⟨rfl⟩\n\nabbrev PermutedBrickworkEven.Replica (I : Type*) := (I × I) × (I × I)\n\n/-- The literal second moment of a unitary, using entrywise conjugation. -/\ndef PermutedBrickworkEven.literalMoment {I : Type*} (U : Matrix I I ℂ) :\n    Matrix (PermutedBrickworkEven.Replica I) (PermutedBrickworkEven.Replica I) ℂ :=\n  Matrix.kronecker (Matrix.kronecker (U.map star) (U.map star))\n    (Matrix.kronecker U U)\n\n/-- Haar averaging on the two-site unitary group uses total mass one. -/\nnoncomputable def PermutedBrickworkEven.haarAverage (n : Type*) [Fintype n] [DecidableEq n] :\n    Matrix (PermutedBrickworkEven.Replica n) (PermutedBrickworkEven.Replica n) ℂ :=\n  fun r c => ∫ U : Matrix.unitaryGroup n ℂ,\n    PermutedBrickworkEven.literalMoment U.val r c\n      ∂(Measure.haarMeasure (⊤ : PositiveCompacts (Matrix.unitaryGroup n ℂ)))\n\ndef PermutedBrickworkEven.matching (m : Fin 3) : Fin 2 → Fin 4 × Fin 4 :=\n  if m = 0 then ![(0, 1), (2, 3)]\n  else if m = 1 then ![(0, 2), (1, 3)]\n  else ![(0, 3), (1, 2)]\n\ndef PermutedBrickworkEven.restrictReplica {q : ℕ} (p : Fin 4 × Fin 4)\n    (r : PermutedBrickworkEven.Replica (Fin 4 → Fin q)) :\n    PermutedBrickworkEven.Replica (Fin q × Fin q) :=\n  (((r.1.1 p.1, r.1.1 p.2), (r.1.2 p.1, r.1.2 p.2)),\n   ((r.2.1 p.1, r.2.1 p.2), (r.2.2 p.1, r.2.2 p.2)))\n\n/-- Each matching edge receives its own independent two-site Haar gate. -/\nnoncomputable def PermutedBrickworkEven.layerMoment (q : ℕ) (m : Fin 3) :\n    Matrix (PermutedBrickworkEven.Replica (Fin 4 → Fin q))\n      (PermutedBrickworkEven.Replica (Fin 4 → Fin q)) ℂ :=\n  fun r c => ∏ e : Fin 2,\n    PermutedBrickworkEven.haarAverage (Fin q × Fin q)\n      (PermutedBrickworkEven.restrictReplica (PermutedBrickworkEven.matching m e) r)\n      (PermutedBrickworkEven.restrictReplica (PermutedBrickworkEven.matching m e) c)\n\n/-- The layer at index zero acts first. -/\nnoncomputable def PermutedBrickworkEven.wordMoment (q d : ℕ) (w : Fin d → Fin 3) :\n    Matrix (PermutedBrickworkEven.Replica (Fin 4 → Fin q))\n      (PermutedBrickworkEven.Replica (Fin 4 → Fin q)) ℂ :=\n  (((List.finRange d).reverse).map (fun i => PermutedBrickworkEven.layerMoment q (w i))).prod\n\n/-- Different four-site matchings have connected union. -/\ndef PermutedBrickworkEven.NoRepeat (d : ℕ) (w : Fin d → Fin 3) : Prop :=\n  ∀ i : ℕ, ∀ hi : i + 1 < d, w ⟨i, by omega⟩ ≠ w ⟨i + 1, hi⟩\n\nnoncomputable def PermutedBrickworkEven.admissibleWords (d : ℕ) : Finset (Fin d → Fin 3) := by\n  classical\n  exact Finset.univ.filter (PermutedBrickworkEven.NoRepeat d)\n\n/-- Uniform averaging over admissible matching lists. -/\nnoncomputable def PermutedBrickworkEven.vecPhi (q d : ℕ) :\n    Matrix (PermutedBrickworkEven.Replica (Fin 4 → Fin q))\n      (PermutedBrickworkEven.Replica (Fin 4 → Fin q)) ℂ :=\n  ((PermutedBrickworkEven.admissibleWords d).card : ℂ)⁻¹ •\n    ∑ w ∈ PermutedBrickworkEven.admissibleWords d, PermutedBrickworkEven.wordMoment q d w\n\ndef wishpool_target_prop : Prop :=\n  ∀ q : ℕ, 2 ≤ q → ∀ d : ℕ, 2 ≤ d → Even d → (PermutedBrickworkEven.vecPhi q d).PosSemidef\n",
+    "state": "preparing",
+    "target_digest": "35d9ac730e6ea9d2c67496058d8da32b20512468fda811e669b4361136cf3f95"
+  },
+  "target_id": "proposition"
+}
