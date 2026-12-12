@@ -18,6 +18,24 @@ Label the sites $0,1,2,3$. In each layer the two pairs are one of the three perf
 
 Conditionally on the matching list, sample all two-site gates independently from normalized Haar measure on $\mathrm U(q^2)$. Each gate acts on its assigned pair and as the identity on the other sites. The two gates in a layer act in parallel. If $L_i$ is the unitary of layer $i$, then $U=L_{d-1}\cdots L_0$. The expectation averages over both the matching list and the gates.
 
+## Source attribution
+
+Authors: Daniel Belkin, James Allen, Bryan K. Clark
+
+Location: §5.2, PDF and printed p. 12, paragraph defining permuted brickwork, final sentence “It is unclear if the vectorization is PSD at even depths.” The second-moment vectorization is Eq. (3) in §2.1, p. 2.
+
+Belkin, Allen, and Clark ask the even-depth question in §5.2. TrureTuring issue #13744 records the four-site formulation. The cited fixed Lean declaration proves that the four-site matrix fails to be positive semidefinite at every even depth d ≥ 2 and every local dimension q ≥ 2.
+
+Previous manuscript commit: `b01c8f9c9147f422f415958dec92167c16941f5c`
+
+## 中文题面
+
+设 $U$ 是四站点、局部维数为 $q$、深度为 $d$ 的置换砖墙随机电路实现的酉算子。记 $\overline U$ 为逐项复共轭。二阶矩的向量化矩阵为
+
+$$M_{q,d}=\mathbb E\bigl[\overline U\otimes\overline U\otimes U\otimes U\bigr].$$
+
+对每个整数 $q\ge 2$ 和每个偶整数 $d\ge 2$，$M_{q,d}$ 是否均为半正定矩阵？
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace

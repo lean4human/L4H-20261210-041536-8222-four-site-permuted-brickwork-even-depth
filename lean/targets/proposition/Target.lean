@@ -23,7 +23,7 @@ local instance PermutedBrickworkEven.unitaryCompactSpace {n : Type*}
     rw [Matrix.norm_le_iff (by norm_num : (0 : ℝ) ≤ 1)]
     exact entry_norm_bound_of_unitary hU
 
-local instance PermutedBrickworkEven.unitaryMeasurableSpace {n : Type*}
+local noncomputable instance PermutedBrickworkEven.unitaryMeasurableSpace {n : Type*}
     [Fintype n] [DecidableEq n] : MeasurableSpace (Matrix.unitaryGroup n ℂ) :=
   borel _
 
