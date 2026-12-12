@@ -9,8 +9,8 @@ import Mathlib.MeasureTheory.SpecificCodomains.Pi
 open Matrix MeasureTheory TopologicalSpace
 open scoped BigOperators Kronecker ComplexOrder Matrix.Norms.Elementwise
 
-/- The matrix definitions follow TrureTuring's HaarTwoCopyTwirl and
-PermutedBrickworkEvenRefutation modules. -/
+/- The literal moment and normalized Haar average are the ones used in the
+four-site target. The subsequent definitions give the general matching model. -/
 
 local instance PermutedBrickworkEven.unitaryCompactSpace {n : Type*}
     [Fintype n] [DecidableEq n] : CompactSpace (Matrix.unitaryGroup n ℂ) := by
@@ -45,46 +45,58 @@ noncomputable def PermutedBrickworkEven.haarAverage (n : Type*) [Fintype n] [Dec
     PermutedBrickworkEven.literalMoment U.val r c
       ∂(Measure.haarMeasure (⊤ : PositiveCompacts (Matrix.unitaryGroup n ℂ)))
 
-def PermutedBrickworkEven.matching (m : Fin 3) : Fin 2 → Fin 4 × Fin 4 :=
-  if m = 0 then ![(0, 1), (2, 3)]
-  else if m = 1 then ![(0, 2), (1, 3)]
-  else ![(0, 3), (1, 2)]
+abbrev PermutedBrickworkEven.Index (n q : ℕ) :=
+  PermutedBrickworkEven.Replica (Fin n → Fin q)
 
-def PermutedBrickworkEven.restrictReplica {q : ℕ} (p : Fin 4 × Fin 4)
-    (r : PermutedBrickworkEven.Replica (Fin 4 → Fin q)) :
-    PermutedBrickworkEven.Replica (Fin q × Fin q) :=
-  (((r.1.1 p.1, r.1.1 p.2), (r.1.2 p.1, r.1.2 p.2)),
-   ((r.2.1 p.1, r.2.1 p.2), (r.2.2 p.1, r.2.2 p.2)))
+/-- A perfect matching is represented by the map taking each site to its partner. -/
+def PermutedBrickworkEven.IsMatching {n : ℕ} (m : Fin n → Fin n) : Prop :=
+  (∀ i, m (m i) = i) ∧ (∀ i, m i ≠ i)
 
-/-- Each matching edge receives its own independent two-site Haar gate. -/
-noncomputable def PermutedBrickworkEven.layerMoment (q : ℕ) (m : Fin 3) :
-    Matrix (PermutedBrickworkEven.Replica (Fin 4 → Fin q))
-      (PermutedBrickworkEven.Replica (Fin 4 → Fin q)) ℂ :=
-  fun r c => ∏ e : Fin 2,
-    PermutedBrickworkEven.haarAverage (Fin q × Fin q)
-      (PermutedBrickworkEven.restrictReplica (PermutedBrickworkEven.matching m e) r)
-      (PermutedBrickworkEven.restrictReplica (PermutedBrickworkEven.matching m e) c)
+/-- If a Boolean label agrees on every edge in both matchings, it agrees on all vertices. -/
+def PermutedBrickworkEven.ConnectedUnion {n : ℕ} (a b : Fin n → Fin n) : Prop :=
+  ∀ label : Fin n → Bool,
+    (∀ i, label (a i) = label i) →
+    (∀ i, label (b i) = label i) →
+    ∀ i j, label i = label j
 
-/-- The layer at index zero acts first. -/
-noncomputable def PermutedBrickworkEven.wordMoment (q d : ℕ) (w : Fin d → Fin 3) :
-    Matrix (PermutedBrickworkEven.Replica (Fin 4 → Fin q))
-      (PermutedBrickworkEven.Replica (Fin 4 → Fin q)) ℂ :=
-  (((List.finRange d).reverse).map (fun i => PermutedBrickworkEven.layerMoment q (w i))).prod
+def PermutedBrickworkEven.Admissible {n d : ℕ} (w : Fin d → Fin n → Fin n) : Prop :=
+  (∀ i, PermutedBrickworkEven.IsMatching (w i)) ∧
+    ∀ i : ℕ, ∀ hi : i + 1 < d,
+      PermutedBrickworkEven.ConnectedUnion (w ⟨i, by omega⟩) (w ⟨i + 1, hi⟩)
 
-/-- Different four-site matchings have connected union. -/
-def PermutedBrickworkEven.NoRepeat (d : ℕ) (w : Fin d → Fin 3) : Prop :=
-  ∀ i : ℕ, ∀ hi : i + 1 < d, w ⟨i, by omega⟩ ≠ w ⟨i + 1, hi⟩
-
-noncomputable def PermutedBrickworkEven.admissibleWords (d : ℕ) : Finset (Fin d → Fin 3) := by
+noncomputable def PermutedBrickworkEven.admissibleWords (n d : ℕ) :
+    Finset (Fin d → Fin n → Fin n) := by
   classical
-  exact Finset.univ.filter (PermutedBrickworkEven.NoRepeat d)
+  exact Finset.univ.filter PermutedBrickworkEven.Admissible
 
-/-- Uniform averaging over admissible matching lists. -/
-noncomputable def PermutedBrickworkEven.vecPhi (q d : ℕ) :
-    Matrix (PermutedBrickworkEven.Replica (Fin 4 → Fin q))
-      (PermutedBrickworkEven.Replica (Fin 4 → Fin q)) ℂ :=
-  ((PermutedBrickworkEven.admissibleWords d).card : ℂ)⁻¹ •
-    ∑ w ∈ PermutedBrickworkEven.admissibleWords d, PermutedBrickworkEven.wordMoment q d w
+def PermutedBrickworkEven.restrictReplica {n q : ℕ} (i j : Fin n)
+    (r : PermutedBrickworkEven.Index n q) :
+    PermutedBrickworkEven.Replica (Fin q × Fin q) :=
+  (((r.1.1 i, r.1.1 j), (r.1.2 i, r.1.2 j)),
+   ((r.2.1 i, r.2.1 j), (r.2.2 i, r.2.2 j)))
+
+/-- Select the smaller endpoint of each edge to apply its Haar factor exactly once. -/
+noncomputable def PermutedBrickworkEven.layerMoment (n q : ℕ) (m : Fin n → Fin n) :
+    Matrix (PermutedBrickworkEven.Index n q) (PermutedBrickworkEven.Index n q) ℂ :=
+  fun r c => ∏ i : Fin n,
+    if i < m i then
+      PermutedBrickworkEven.haarAverage (Fin q × Fin q)
+        (PermutedBrickworkEven.restrictReplica i (m i) r)
+        (PermutedBrickworkEven.restrictReplica i (m i) c)
+    else 1
+
+/-- The earliest layer acts first, so its matrix is the rightmost factor. -/
+noncomputable def PermutedBrickworkEven.wordMoment (n q d : ℕ) (w : Fin d → Fin n → Fin n) :
+    Matrix (PermutedBrickworkEven.Index n q) (PermutedBrickworkEven.Index n q) ℂ :=
+  (((List.finRange d).reverse).map (fun i => PermutedBrickworkEven.layerMoment n q (w i))).prod
+
+noncomputable def PermutedBrickworkEven.vecPhi (n q d : ℕ) :
+    Matrix (PermutedBrickworkEven.Index n q) (PermutedBrickworkEven.Index n q) ℂ :=
+  ((PermutedBrickworkEven.admissibleWords n d).card : ℂ)⁻¹ •
+    ∑ w ∈ PermutedBrickworkEven.admissibleWords n d,
+      PermutedBrickworkEven.wordMoment n q d w
 
 def wishpool_target_prop : Prop :=
-  ∀ q : ℕ, 2 ≤ q → ∀ d : ℕ, 2 ≤ d → Even d → (PermutedBrickworkEven.vecPhi q d).PosSemidef
+  ∀ n : ℕ, 4 ≤ n → Even n →
+    ∀ q : ℕ, 2 ≤ q →
+      ∀ d : ℕ, 2 ≤ d → Even d → (PermutedBrickworkEven.vecPhi n q d).PosSemidef
