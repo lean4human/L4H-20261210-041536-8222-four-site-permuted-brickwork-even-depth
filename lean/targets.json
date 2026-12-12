@@ -33,11 +33,11 @@
         "locator": "§5.2, PDF and printed p. 12, paragraph defining permuted brickwork, final sentence “It is unclear if the vectorization is PSD at even depths.” The second-moment vectorization is Eq. (3) in §2.1, p. 2.",
         "path": "README.md",
         "prior_credit": "Belkin, Allen, and Clark ask the even-depth question in §5.2. TrureTuring issue #13744 records the four-site formulation. The cited fixed Lean declaration proves that the four-site matrix fails to be positive semidefinite at every even depth d ≥ 2 and every local dimension q ≥ 2.",
-        "revision": "b01c8f9c9147f422f415958dec92167c16941f5c",
-        "sha256": "903219096bdc44557ca6eb86bdbce48ad6abb59c338418f19f1c481621859dac"
+        "revision": "68943cc05159056efe99c1fa1c31d389f9e82977",
+        "sha256": "8181ab664e1231abb1d8b926493233763e63fb22e03f92905ba586c85eb23a41"
       },
       "state": "preparing",
-      "target_digest": "35d9ac730e6ea9d2c67496058d8da32b20512468fda811e669b4361136cf3f95"
+      "target_digest": "03b10822aa3356e97f973fb9220b6da8622938f16b462a194ef4fb232473d880"
     }
   }
 }
