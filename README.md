@@ -26,7 +26,7 @@ Location: Section Five, subsection Two, printed and PDF page twelve, final sente
 
 Belkin, Allen, and Clark posed the question for the general architecture. TrureTuring issue 13744 and the fixed result by TrureTuring contributors give a four-site counterexample with local dimension two and depth two. This is an instance of the general ensemble.
 
-Previous manuscript commit: `7376cd8799375db20484aebf4c1e0547d82c82bc`
+Previous manuscript commit: `d03ba88ff24974f67540c30b2b235368325e4ddb`
 
 ## 中文题名
 
