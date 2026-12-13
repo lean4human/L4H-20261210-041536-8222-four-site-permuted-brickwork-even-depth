@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "即使 U 恰好为实矩阵或恒等矩阵，定义也保留四副本及其顺序。复酉门情况下逐项共轭会保留行列索引。",
+      "clause": "literal-moment",
+      "conclusion": "单次抽样的矩阵是共轭 U、共轭 U、U、U 的张量积。对该矩阵逐项取期望给出题面中的向量化二阶矩。",
+      "definitions": "第 2.1 节第 3 式的前两项逐项共轭。Matrix.map star 只共轭条目。两个成对的 Kronecker 因子形成四副本的相同顺序。",
+      "dependencies": "Matrix.kronecker 与复数 star 的定义直接给出指定矩阵条目。下游 Haar 积分和配对平均把单次矩阵变为总体矩。",
+      "hypotheses": "全系统基为站点赋值函数。局部和全局矩阵使用同一四副本括号分组，定义对每个允许的 n 和 q 都适用。",
+      "nonvacuity": "在最小参数 n=4、q=2 下，每个副本有 16 个基索引，四副本矩阵有 65536 行与 65536 列。",
+      "quantifiers": "先固定任一由该随机电路抽样所得的 U，再对整个分布取期望。literalMoment 本身接受任意复矩阵，所以覆盖所有酉矩阵样本。",
+      "scope_and_credit": "向量化来自 Belkin、Allen 与 Clark 的第 3 式。固定四站点反例及其 Haar 模块采用相同的字面四副本顺序。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小允许维度给出每副本 16 个基态和全矩阵每轴 65536 个索引，表示与后续的四站点比较一致。",
+      "clause": "replica-indices",
+      "conclusion": "Index n q 同时用作矩阵的行型和列型，故题面给出的 q 的 4n 次幂是两个方向的共同大小。",
+      "definitions": "Fin n → Fin q 表示一个全系统计算基标签。Replica 是四个同类标签的两个有序对，基数为 q 的 4n 次幂。",
+      "dependencies": "该计数取自 Fin 的基数、有限函数的基数和积类型的基数，随后由矩阵乘法及半正定谓词使用。",
+      "hypotheses": "n 和 q 取自然数，目标中 n 至少为四且为偶数，q 至少为二，因此基集有限且非空。",
+      "nonvacuity": "每个副本可取全零站点赋值，也允许其余 q 的 n 次幂个基态，因而索引构造具有实际全域。",
+      "quantifiers": "每个允许的站点数和局部维数均决定一套行列索引。每个索引独立选取四个全系统基态。",
+      "scope_and_credit": "第 2.1 节按 n 个站点和局部维数 q 建模。冻结稿把由第 3 式直接导出的矩阵尺寸写明。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 n=4 时三种完美匹配中每种有两个后继。重复层产生两分量，不同层形成四环。相邻检查从 i=0 到 d−2，支持首末匹配恰好相同的序列。",
+      "clause": "matching-law",
+      "conclusion": "记 n=2m。初始匹配数为 (2m−1)!!，每个匹配有 2^{m−1}(m−1)! 个连通后继。每条合格深度 d 序列的概率是这两种计数分别取一次及 d−1 次后所得乘积的倒数。",
+      "definitions": "伴侣函数唯一表示无向完美匹配。沿两种边都不变的布尔标签恰好在各连通分量上常值，所有此类标签全局常值等价于并图连通。",
+      "dependencies": "固定第一匹配，按交替环排列其 m 条边从固定边出发，有 (m−1)! 个顺序和 2^m 组端点方向，再除以整体反向的两种表示。Finset 过滤仅保留这些匹配序列并用于统计总数。",
+      "hypotheses": "初始抽取对所有匹配均匀。重标号群在完美匹配上传递，保持并图连通，故每个当前匹配拥有相同数量的可选后继。",
+      "nonvacuity": "对 n=2m≥4，可选两层分别取相邻成对和沿同一环偏移一位的成对。它们交替出现得到任意允许深度的合格序列。",
+      "quantifiers": "Admissible 对每层检验无不动点的对合，并对每个满足 i+1<d 的 i 检验并图。ConnectedUnion 枚举所有布尔标签来检测分量。",
+      "scope_and_credit": "第 5.2 节以 PCG 的随机完美匹配为底分布，并加相邻层连通条件。附录 A.8 关于给定中间匹配后的左右独立性与该抽样一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "q=2 时积分在 U(4) 上。站点对的端点互换给出酉共轭，按 Haar 不变性整体取样概率相同。",
+      "clause": "normalized-haar",
+      "conclusion": "haarAverage 是同一门在四副本上的二阶矩。不同边及不同层的概率独立性由下游各因子的乘积给出。",
+      "definitions": "两站点基由 Fin q × Fin q 给出，门属于相应复矩阵的 unitaryGroup。积分对 Haar 测度上全群的字面四副本矩阵逐项执行。",
+      "dependencies": "Target.lean 第 15 至 31 行给出紧性和 Borel 结构。固定 Mathlib 的 Measure.haarMeasure_self 说明对全群归一化的质量是一。",
+      "hypotheses": "有限维复酉群紧且含单位元，整个群是有正体积的紧集。以 ⊤ 作为 PositiveCompacts 参数使总质量等于一。",
+      "nonvacuity": "每个允许的 q 都有非空的紧酉群和有界连续的矩阵系数。归一化积分在各参数点均定义。",
+      "quantifiers": "对每个匹配边及每层，固定层布局后都有一个二站点 Haar 样本。haarAverage 对该门的每个行列条目积分。",
+      "scope_and_credit": "归一化 Haar 双站点门源于第 5.2 节 PCG 定义。固定 HaarTwoCopyTwirl 第 369 至 372 行给出同样的逐项积分。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 n=4 的三种匹配中，每层恰有两个非平凡的因子位置。固定反例中两条边的端点也按同一升序列出。",
+      "clause": "parallel-gates",
+      "conclusion": "固定布局时每条边的门独立，积分可按边因子分解。因此 layerMoment 的逐项积是同层所有并行 Haar 门的期望矩阵。",
+      "definitions": "restrictReplica 在四个副本中各抽取同一个站点对。条件 i<m i 给每条无向边指定唯一的较小端点，另一端点贡献乘法单位元。",
+      "dependencies": "矩阵条目分解取决于四副本基索引和边的互不相交性。Haar 积分有限并有界，独立性允许期望分解。",
+      "hypotheses": "完美匹配保证边互不相交且覆盖全部站点。嵌入全系统的作用在别的站点上是恒等，整层条目分解成边条目的乘积。",
+      "nonvacuity": "任意允许的匹配含 n/2 条边且至少两条。每条边在层矩阵中恰使用一个二站点积分因子。",
+      "quantifiers": "对任意合格层的伙伴函数和任意全局行列四副本指标，按有限站点集合乘上该层匹配边的局部条目。",
+      "scope_and_credit": "第 5.2 节的并行二站点门解释了该乘积。四站点固定声明第 37 至 46 行用两个边因子实现相同限制。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 d=2 时每个词的因子顺序为第二层乘第一层。n=4 时六条有序的不同匹配对各以六分之一计入。",
+      "clause": "circuit-expectation",
+      "conclusion": "wordMoment 给出给定词的条件期望，vecPhi 对词的均匀分布取外层期望，合成公式包含两种随机性。",
+      "definitions": "List.finRange d 反转后把 L_{d−1} 放在乘积左端。vecPhi 用矩阵和乘合格词数在复数域中的逆得到平均。",
+      "dependencies": "wordMoment 依赖每层 moment 和 Kronecker 乘法相容性，vecPhi 依赖 Admissible 的路径条件与固定后继数。",
+      "hypotheses": "固定词后各层门独立，四副本矩阵对乘法保持同序。有限矩阵乘法和有限求和允许按独立层分别取期望。",
+      "nonvacuity": "任意允许的 n 和 d 都有至少两种可以交替的匹配，因而合格词数为正，复标量中的逆有通常的概率含义。",
+      "quantifiers": "对每条合格匹配序列，在深度 d 的全部时刻将各层门先取条件期望，再对合格词集上的每个词恰平均一次。",
+      "scope_and_credit": "第 3 式和第 5.2 节定义合成对象。四站点固定结果使用同样反序列表乘积及按合格词总数归一化。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=2 的唯一匹配只给重复同一整对 Haar 门的投影矩，q=1 的矩是标量恒等，零深度电路是恒等。原文附录 A.8 单独处理奇深度。",
+      "clause": "universal-psd-question",
+      "conclusion": "证明该命题会肯定完整全称问题。给出一个满足条件且非半正定的矩阵会否定完整全称问题，四站点 q=d=2 已满足取值约束。",
+      "definitions": "最后一项是 vecPhi n q d 的 Matrix.PosSemidef。该谓词要求矩阵为 Hermitian 且复二次型非负，正对应论文的 PSD。",
+      "dependencies": "令三个 Fin 3 标签对应列出的三个伙伴函数。逐层推广此双射后须对照层积、字面 Haar 积分、时间乘积和平均权重，再将 PSD 沿矩阵等式传递。",
+      "hypotheses": "题面与目标均有每个偶数站点数及偶数深度的约束，下界逐一相同。没有额外的层尾连接条件或维数上限。",
+      "nonvacuity": "参数 n=4、q=2、d=2 有六条合格词且矩阵有非空索引。上游固定声明据负二次型推出该项非半正定。",
+      "quantifiers": "wishpool_target_prop 量化全部自然数 n、q、d，并分别由 4≤n、Even n、2≤q、2≤d 和 Even d 指定非退化范围。",
+      "scope_and_credit": "一般原问归于 Belkin、Allen 和 Clark。固定 Trureturing result 在四站点给出全部 q≥2 和全部偶数 d≥2 的否定，其中一点就回答该全称问题。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fa686653d485f424622deed4e4cd231a61fbddc01af22d44141a31ad142909f7",
+  "repository": "lean4human/L4H-20261210-041536-8222-four-site-permuted-brickwork-even-depth",
+  "reviewer_operation": "site-review-NHbXzbOQJ_QQle2SjpX1pp6jly5qOP0hUMu18rCy1qk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "在同一修订 16 校验了官方冻结提交 549b27cb787b55a4615406e2de598c5f668b6a6d 的 README 与 Target.lean。目标字节、管理详情 leanStatement 与 targetDigest 一致。论文 v2 第 5.2 节第 12 页明问偶数深度下的 PSD，第 2.1 节第 3 式及第 2.2 节定理 1 分别定位对象和动机。仅有的主要题型和 targetRegistration.kind 均为 open-question。arXiv 版本记录确认 v2 日期 2026-07-24，原问引文在该版本保存 open-as-of 和相同 asOf。v1 早在 2025-10-27 已含同一句，2026 是所引 v2 的 sourceYear。专列的第 3 式和定理 1 引文用来定位定义和动机。后续 #13744 和提交 60e05b8f00446405fcf3d4251896a4c004852ef7 中 PermutedBrickworkEvenRefutation.lean 第 32 至 67 行及第 684 至 695 行支持 prior-solution。固定 result 对每个 q≥2 与每个至少二的偶数 d 给出四站点非 PSD。(4,2,2) 是全称的反例。适配需按三个标签列举所有伙伴函数，证明不同标签等价于并图连通，传送合格词和计数 3·2^{d−1}。两端矩阵索引和边上的四副本限制同形，需对齐紧性及 Borel 实例下的字面 Haar 积分，再逐层传递矩阵乘积与求和以导出等式。上述对应为静态核读，Lean 等式及否证适配的正式检查待证。指定 KaTeX 0.19.1 严格渲染管理详情与冻结稿中英题面及假设各 15 个公式，全部通过。#1134 的旧 PR 1 在 head 5a29a5345ae89d5816e75fe3695260ed8642973d、run 48505826612、job 149011333449 的第 26 行报告 instCommCStarAlgebraComplex 的非计算依赖。修订 16 第 26 行给 Borel 可测空间标注 noncomputable local instance，固定 Lean 的 declModifiers 在 instance 的局部属性之前解析。第 36 行对字面矩声明 noncomputable def，其 Kronecker 表达式保持相同。该轮为独立来源复审，当前修订的正式展开、同次准入产物和本站回执仍待各自的题仓验收。",
+  "source_digest": "a5e780d8f52321be4c1a076496c1d988d2eda9ab31ae9721c164d2959c848b7a",
+  "target_id": "proposition"
+}
