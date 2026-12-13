@@ -33,11 +33,11 @@
         "locator": "Section Five, subsection Two, printed and PDF page twelve, final sentence of the paragraph defining permuted brickwork. The vectorized second moment is Equation Three in Section Two, subsection One, on page two.",
         "path": "README.md",
         "prior_credit": "Belkin, Allen, and Clark posed the question for the general architecture. TrureTuring issue 13744 and the fixed result by TrureTuring contributors give a four-site counterexample with local dimension two and depth two. This is an instance of the general ensemble.",
-        "revision": "d03ba88ff24974f67540c30b2b235368325e4ddb",
-        "sha256": "eb025975ec1bc04a97fb89dd14efd828de2a35361cf78f841d5063912fb0fa1e"
+        "revision": "8a48e7c231bd109d426d4e61ddadff8473d6a355",
+        "sha256": "9be42276dbd44c1e73f12e3a714311f1215b735506490d24a9f56e30e4912332"
       },
       "state": "preparing",
-      "target_digest": "7c0e39bdfa33150fd1769031d6ffba0a9f2077c937a0f4daff5031ccb2420269"
+      "target_digest": "ef2b89ee267679cbadffe0350e9b5af876dfaee10a324b604e28edd4e419d711"
     }
   }
 }
