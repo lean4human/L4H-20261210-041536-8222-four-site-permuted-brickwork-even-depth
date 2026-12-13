@@ -24,6 +24,30 @@
           "value": "论文关于最优实验的定理一以向量化二阶矩的半正定性为假设之一。这个问题检验该假设对置换砖墙随机电路的适用范围。"
         }
       },
+      "review": {
+        "boundary_cases": "最小 (n,q,d)=(4,2,2) 落在目标中，每层两条边，共六个合格词。n=2、q=1 和 d=0 是平凡 PSD 边界，奇深度有论文附录 A.8 的已有结果。",
+        "correspondence": {
+          "conclusion": "wishpool_target_prop 对所有允许的参数要求 vecPhi n q d 正半定。给出任一不满足 PSD 的允许参数便可否定该命题。",
+          "correspondence": "无不动点对合对应完美匹配，分量布尔标签条件对应连通。相同后继数给出等重的合格词。逐项共轭在前，最早层矩阵在右，两个顺序与公式和电路作用一致。",
+          "definitions": "PCG 的完整匹配层使用独立二站点 Haar 门。PB 加每对相邻层的并图连通条件。Lean 将匹配、四副本张量、归一化 Haar 平均和合格词均值分别定义。",
+          "hypotheses": "站点数 n 为至少四的偶数，局部维数 q 至少为二，深度 d 为至少二的偶数。词仅要求相邻层连通，固定词后的 Haar 门跨边和层独立。",
+          "reviewer": "site-review-NHbXzbOQJ_QQle2SjpX1pp6jly5qOP0hUMu18rCy1qk",
+          "scope": "原问覆盖一般置换砖墙架构的全部非退化参数。四站点固定结果的全称否定提供其中的明确反例，也保留了固定结果仅在四站点的适用范围。",
+          "source_statement": "arXiv:2510.23726v2 第 5.2 节第 12 页，置换砖墙定义段末句为 “It is unclear if the vectorization is PSD at even depths.” 第 2.1 节第 3 式定义待判定的矩阵。"
+        },
+        "dependencies": "题仓登记 Lean v4.35.0 与 Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679。第 26 行 noncomputable local instance 和第 36 行 noncomputable def 符合该版解析器。固定题仓 CI 负责正式展开。上游否证采用同版工具链和 Mathlib，适配端仍需建立一般 vecPhi 四站点特化与固定上游 vecPhi 的矩阵等式。",
+        "domains": "以 Fin n 标记站点，并用 Fin q 标记各站点基。四份全系统基形成矩阵行列索引。复矩阵的 PSD 含 Hermitian 条件和二次型非负性。",
+        "evidence": {
+          "audit_sha256": "6486cfbd35ab67b2e9e671aa1ab23b61455f9d4be62c96ae8f49080903af8821",
+          "owner_pull_request": 2,
+          "proposal_sha256": "fa686653d485f424622deed4e4cd231a61fbddc01af22d44141a31ad142909f7"
+        },
+        "nonvacuity": "在每个允许的偶数 n 上沿全站点环交替取两种边匹配，产生任意允许深度的合格词。Haar 测度的总质量是一，合格词数也始终为正。",
+        "preparer": "site-publication-549b27cb787b55a4615406e2de598c5f668b6a6d",
+        "reviewer": "site-review-NHbXzbOQJ_QQle2SjpX1pp6jly5qOP0hUMu18rCy1qk",
+        "source_sha256": "a5e780d8f52321be4c1a076496c1d988d2eda9ab31ae9721c164d2959c848b7a",
+        "target_digest": "f33e7ec3d0fff79b8fab017b368e9204f4e4328462693c485c515b8289cc247c"
+      },
       "source": {
         "authors": [
           "Daniel Belkin",
@@ -36,7 +60,7 @@
         "revision": "549b27cb787b55a4615406e2de598c5f668b6a6d",
         "sha256": "a5e780d8f52321be4c1a076496c1d988d2eda9ab31ae9721c164d2959c848b7a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f33e7ec3d0fff79b8fab017b368e9204f4e4328462693c485c515b8289cc247c"
     }
   }
