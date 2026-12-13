@@ -33,7 +33,7 @@ local instance PermutedBrickworkEven.unitaryBorelSpace {n : Type*}
 abbrev PermutedBrickworkEven.Replica (I : Type*) := (I × I) × (I × I)
 
 /-- The literal second moment of a unitary, using entrywise conjugation. -/
-def PermutedBrickworkEven.literalMoment {I : Type*} (U : Matrix I I ℂ) :
+noncomputable def PermutedBrickworkEven.literalMoment {I : Type*} (U : Matrix I I ℂ) :
     Matrix (PermutedBrickworkEven.Replica I) (PermutedBrickworkEven.Replica I) ℂ :=
   Matrix.kronecker (Matrix.kronecker (U.map star) (U.map star))
     (Matrix.kronecker U U)
